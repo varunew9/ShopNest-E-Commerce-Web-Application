@@ -1,45 +1,62 @@
 # 🛍️ ShopNest
 
-A modern e-commerce web application built with **React**, **Vite**, **React Router**, **Tailwind CSS**, **Zustand**, and **React Hook Form**.
+A modern e-commerce web application built with **React**, **React Router**, **Vite**, **Tailwind CSS**, **Zustand**, and **React Hook Form**.
 
-ShopNest is designed as a practice project for building a scalable, feature-based React application architecture.
+ShopNest provides a complete shopping experience including product browsing, product details, search, cart management, checkout, order confirmation, dark mode, responsive navigation, and client-side state management.
+
+🔗 **Live Demo:**  
+https://varunverma-shopnest.netlify.app/
 
 ---
 
-## 🚀 Features
+## ✨ Features
 
-- 🏠 Home page
 - 🛍️ Product listing
 - 🔎 Product search
-- 📦 Product details
+- 📦 Product detail pages
 - 🛒 Shopping cart
+- ➕ Add/remove products from cart
+- 🔢 Update product quantities
 - 💳 Checkout flow
+- 🧾 Order summary
 - ✅ Order success page
-- 🌙 Dark / Light theme
-- 📱 Responsive design
-- 🔔 Notifications
+- 🌙 Dark / Light mode
+- 📱 Fully responsive design
+- 🧭 Client-side routing
+- ⚡ Lazy-loaded pages
 - 🗃️ Zustand state management
-- 🧾 Form validation with Zod
-- ⚡ Vite-powered development and production builds
-- 🧭 React Router navigation
+- 📝 Form validation with React Hook Form and Zod
 - 🎨 Tailwind CSS styling
+- 🚨 Error and Not Found pages
+- 📦 Production-ready Vite build
 
 ---
 
-## 🧰 Tech Stack
+## 🛠️ Tech Stack
 
-| Technology      | Purpose                           |
-| --------------- | --------------------------------- |
-| React           | UI library                        |
-| Vite            | Build tool and development server |
-| React Router    | Application routing               |
-| Tailwind CSS    | Styling                           |
-| Zustand         | State management                  |
-| Axios           | API requests                      |
-| React Hook Form | Form management                   |
-| Zod             | Schema validation                 |
-| JavaScript      | Application development           |
-| ESLint          | Code quality                      |
+### Frontend
+
+- React
+- React Router
+- Vite
+- Tailwind CSS
+- Zustand
+
+### Forms & Validation
+
+- React Hook Form
+- Zod
+- @hookform/resolvers
+
+### API & Utilities
+
+- Axios
+
+### Development Tools
+
+- ESLint
+- Vite React Plugin
+- Tailwind CSS Vite Plugin
 
 ---
 
@@ -49,10 +66,11 @@ ShopNest is designed as a practice project for building a scalable, feature-base
 shopnest/
 │
 ├── public/
-│   ├── favicon.svg
-│   └── icons.svg
+│   ├── icons.svg
+│   └── favicon.svg
 │
 ├── src/
+│   │
 │   ├── api/
 │   │   └── productsApi.js
 │   │
@@ -60,8 +78,8 @@ shopnest/
 │   │
 │   ├── components/
 │   │   ├── layout/
-│   │   │   ├── Footer.jsx
 │   │   │   ├── Header.jsx
+│   │   │   ├── Footer.jsx
 │   │   │   └── RootLayout.jsx
 │   │   │
 │   │   └── ui/
@@ -72,12 +90,17 @@ shopnest/
 │   │   └── products.js
 │   │
 │   ├── features/
+│   │   │
 │   │   ├── products/
 │   │   │   ├── components/
 │   │   │   │   └── ProductGrid.jsx
 │   │   │   └── pages/
-│   │   │       ├── ProductDetailPage.jsx
-│   │   │       └── ProductsPage.jsx
+│   │   │       ├── ProductsPage.jsx
+│   │   │       └── ProductDetailPage.jsx
+│   │   │
+│   │   ├── search/
+│   │   │   └── pages/
+│   │   │       └── SearchPage.jsx
 │   │   │
 │   │   ├── cart/
 │   │   │   ├── components/
@@ -86,23 +109,17 @@ shopnest/
 │   │   │   └── pages/
 │   │   │       └── CartPage.jsx
 │   │   │
-│   │   ├── checkout/
-│   │   │   ├── components/
-│   │   │   │   ├── CheckoutForm.jsx
-│   │   │   │   ├── OrderSummary.jsx
-│   │   │   │   ├── PaymentForm.jsx
-│   │   │   │   └── ShippingForm.jsx
-│   │   │   │
-│   │   │   ├── pages/
-│   │   │   │   ├── CheckoutPage.jsx
-│   │   │   │   └── OrderSuccessPage.jsx
-│   │   │   │
-│   │   │   └── schemas/
-│   │   │       └── checkoutSchema.js
-│   │   │
-│   │   └── search/
-│   │       └── pages/
-│   │           └── SearchPage.jsx
+│   │   └── checkout/
+│   │       ├── components/
+│   │       │   ├── CheckoutForm.jsx
+│   │       │   ├── OrderSummary.jsx
+│   │       │   ├── PaymentForm.jsx
+│   │       │   └── ShippingForm.jsx
+│   │       ├── pages/
+│   │       │   ├── CheckoutPage.jsx
+│   │       │   └── OrderSuccessPage.jsx
+│   │       └── schemas/
+│   │           └── checkoutSchema.js
 │   │
 │   ├── pages/
 │   │   ├── ErrorPage.jsx
@@ -121,12 +138,21 @@ shopnest/
 │   ├── index.css
 │   ├── main.jsx
 │   ├── router.jsx
-│   └── ...
+│   └── router.client.jsx
 │
 ├── index.html
 ├── package.json
 ├── package-lock.json
 ├── vite.config.js
 ├── eslint.config.js
+├── react-router.config.ts
 └── README.md
 ```
+
+
+
+<img width="1794" height="1826" alt="shopnest_product" src="https://github.com/user-attachments/assets/be0fe5b0-b27f-4575-97e8-e81585a11e18" />
+<img width="3008" height="1896" alt="shopnest_order-success" src="https://github.com/user-attachments/assets/efae5ef3-f894-4ee4-886d-781d6c236a0e" />
+<img width="3008" height="2110" alt="shopnest_detailPage" src="https://github.com/user-attachments/assets/dd09cded-c265-41e4-8a24-21da3e52d95e" />
+<img width="3008" height="3082" alt="shopnest_checkout" src="https://github.com/user-attachments/assets/35f93f73-332f-435d-ad25-3957f81aa910" />
+<img width="3008" height="2100" alt="shopnest_cart" src="https://github.com/user-attachments/assets/c9c01af4-bbd8-4e4c-aed9-5c502c642791" />
